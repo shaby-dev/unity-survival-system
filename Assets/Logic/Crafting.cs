@@ -13,6 +13,13 @@ namespace Survival
 
         public int Count(Item item) => stock.TryGetValue(item, out int count) ? count : 0;
 
+        public bool Discard(Item item)
+        {
+            if (Count(item) == 0) return false;
+            Change(item, -1);
+            return true;
+        }
+
         public bool Gather(Item item, int quantity)
         {
             if (!Enum.IsDefined(typeof(Item), item) || quantity <= 0 || quantity > Capacity - Used) return false;
